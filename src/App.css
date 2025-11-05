@@ -1,0 +1,208 @@
+
+body {
+  font-family: 'Handlee', cursive; 
+  background-color: #fff5f8; /* Fallback */
+  background-image: 
+    linear-gradient(rgba(108, 146, 193, 0.2), rgba(39, 53, 84, 0.2)),  /* Dark overlay */
+    url('./images/backgroundpurpleflower.jpg');              /* Background image */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+
+.container {
+  text-align: center;
+  padding: 30px 20px;
+  width: 90%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;  /* Center all elements inside */
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+
+.title {
+  color: #fafafb; /* Text color */
+  background-color: rgb(184, 162, 227); /* Light lavender background with transparency */
+  padding: 20px 16px; /* Space inside the box */
+  border: 2px solid #ffffff;
+  border-radius: 6px; /* Rounded corners for a soft look */
+  margin-bottom: 40px; /* The space between title and navigation bar（the component under it) */
+  font-size: 2.6rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); /* Optional soft shadow for depth */
+}
+
+/* Navigation Bar*/
+.nav {
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nav button {
+  background: none;
+  border: 2px solid #ffffff; /*color of border when unclick*/
+  color: #ffffff; /*color of font when unclick*/
+  border-radius: 20px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+.nav button.active,
+.nav button:hover {
+  background-color: #d0acf0;
+  color: rgb(255, 255, 255); /*color of font when mouse is on the button*/
+}
+
+/* Image Grid*/
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  justify-items: center;
+  margin-bottom: 40px;
+  animation: fadeIn 0.6s ease-in-out;  /* Fade effect when switching category */
+}
+
+.image-wrapper {
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.gallery-img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Hover animation (zoom in slightly) */
+.image-wrapper:hover {
+  transform: scale(1.08);
+}
+
+/* glow when clicked */
+.image-wrapper.clicked {
+  box-shadow: 0 0 15px 4px rgba(162, 247, 250, 0.6);
+}
+
+/*"My Box" Section */
+.box-title {
+  color: #fafafb; /* Text color */
+  background-color: rgb(184, 162, 227); /* Light lavender background with transparency */
+  padding: 8px 16px; /* Space inside the box */
+  border: 2px solid #ffffff;
+  border-radius: 6px; /* Rounded corners for a soft look */
+  display: inline-block; /* Fit background only around the text */
+  margin-bottom: 10px;
+  font-size: 1.6rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); /* Optional soft shadow for depth */
+}
+
+.my-box {
+  min-height: 150px;
+  border: 2px dashed #c5b4fa;
+  border-radius: 15px;
+  padding: 10px;
+  background-color: #ede7fa;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;  /* Center items horizontally */
+  align-items: center;      /* Center items vertically */
+  width: 100%;
+  max-width: 800px;
+  box-shadow: 0 0 10px rgba(230, 106, 165, 0.2);
+}
+
+.empty-box {
+  color: #a190dd;
+  font-style: italic;
+}
+
+/* Images inside the user’s box */
+.box-img {
+  width: 100px;
+  height: 80px;
+  object-fit: cover;
+  margin: 6px;
+  border-radius: 8px;
+  transition: transform 0.2s;
+}
+
+.box-img:hover {
+  transform: scale(1.1);
+}
+
+/* Download Button */
+.download-btn {
+  margin-top: 20px;
+  background-color: #e66aa5;
+  border: 2px solid #ffffff;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.download-btn:hover {
+  background-color: #d1528d;
+}
+
+/* Center the upload button section */
+.upload-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40px;
+}
+
+/* Style the upload label to look like a button */
+.upload-label {
+  background-color: #6bd5dc; /* Soft orange-yellow tone */
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 12px 28px;
+  border-radius: 10px;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+/* Hover effect – slightly darker and lifted */
+.upload-label:hover {
+  background-color: #f1ce7d; /* Deeper orange for hover */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* Active (click) effect – subtle press animation */
+.upload-label:active {
+  transform: translateY(1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
